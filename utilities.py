@@ -28,26 +28,26 @@ def get_zigzag_pattern(Nx,Ny,Nz,xmin,xmax,ymin,ymax,zmin,zmax):
 
     for k in range(0,Nz):
         add_position(pos)
-        for j in range(0,Ny):
-            for i in range(0,Nx-1):
-                #move in x direction
-                if dirxpos:
-                    pos=pos+dx
-                else:
-                    pos=pos-dx
-                add_position(pos)
-            #adjust the x direction
-            dirxpos=not dirxpos
-            if(j!=Ny-1):
+        for j in range(0,Nx):
+            for i in range(0,Ny-1):
                 #move in y direction
                 if dirypos:
                     pos=pos+dy
                 else:
                     pos=pos-dy
                 add_position(pos)
+            #adjust the x direction
+            dirypos=not dirypos
+            if(j!=Nx-1):
+                #move in y direction
+                if dirxpos:
+                    pos=pos+dx
+                else:
+                    pos=pos-dx
+                add_position(pos)
         #move in z direction
         pos=pos+dz
         #adust the y direction
-        dirypos=not dirypos
+        dirxpos=not dirxpos
 
     return (positions,position_indices)     

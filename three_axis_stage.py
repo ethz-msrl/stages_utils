@@ -96,35 +96,38 @@ if __name__=="__main__":
     #set the delay between steps to 100us
     stage.setdelayus(100)
     #move in x direction
-    stage.movedx(5e-2)
-    #move in x direction
-    stage.movedx(-5e-2)
-    #move in x direction
-    stage.movedy(5e-2)
-    #move in x direction
-    stage.movedy(-5e-2)
-    #move in x direction
-    stage.movedz(5e-2)
-    #move in x direction
-    stage.movedz(-5e-2)
+    # stage.movedx(5e-2)
+    # #move in x direction
+    # stage.movedx(-5e-2)
+    # #move in x direction
+    # stage.movedy(5e-2)
+    # #move in x direction
+    # stage.movedy(-5e-2)
+    # #move in x direction
+    # stage.movedz(5e-2)
+    # #move in x direction
+    # stage.movedz(-5e-2)
     
-    #drive stage around manually
-    getch = _GetchUnix()
-    increment=50
-    while(True):
-        time.sleep(0.05)
-        res=getch()
-        if(res=='a'):
-            stage.movex(increment)
-        if(res=='d'):
-            stage.movex(-increment)
-        if(res=='w'):
-            stage.movey(increment)
-        if(res=='s'):
-            stage.movey(-increment)
-        if(res=='r'):
-            stage.movez(increment)
-        if(res=='f'):
-            stage.movez(-increment)
-        print(res)
-    pass
+    # #drive stage around manually
+    # getch = _GetchUnix()
+    # increment=50
+    # print("Waiting for input: \n")
+    # while(True):
+    #     time.sleep(0.05)
+    #     res=getch()
+    #     if(res=='a'):
+    #         stage.movex(increment)
+    #     if(res=='d'):
+    #         stage.movex(-increment)
+    #     if(res=='w'):
+    #         stage.movey(increment)
+    #     if(res=='s'):
+    #         stage.movey(-increment)
+    #     if(res=='r'):
+    #         stage.movez(increment)
+    #     if(res=='f'):
+    #         stage.movez(-increment)
+    #     print(res)
+    # pass
+
+    stage.movedx(-5e-2)

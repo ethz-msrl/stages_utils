@@ -43,6 +43,8 @@ void setup() {
 char command_buffer[20];
 char out_buffer[30];
 unsigned int delay_us=250;
+unsigned int ramp_steps = 1000;
+
 //commands for moving at regular speed
 const char MOVEX_CMD[]="MOVEX";
 const char MOVEY_CMD[]="MOVEY";
@@ -101,10 +103,10 @@ void loop() {
       for(i=0; i<command_integer; i++){
         digitalWrite(PUL_PIN1,LOW);
         digitalWrite(PUL_PIN2,LOW);
-        delayMicroseconds(delay_us);
+        delayMicroseconds(ramp_delay(i, command_integer));
         digitalWrite(PUL_PIN1,HIGH);
         digitalWrite(PUL_PIN2,HIGH);
-        delayMicroseconds(delay_us);
+        delayMicroseconds(ramp_delay(i, command_integer));
       }
       delayMicroseconds(100);
       Serial.println("COMPLETE\n");
@@ -123,9 +125,9 @@ void loop() {
       //take steps in x direction
       for(i=0; i<command_integer; i++){
         digitalWrite(PUL_PIN3,LOW);
-        delayMicroseconds(delay_us);
+        delayMicroseconds(ramp_delay(i, command_integer));
         digitalWrite(PUL_PIN3,HIGH);
-        delayMicroseconds(delay_us);
+        delayMicroseconds(ramp_delay(i, command_integer));
       }
       Serial.println("COMPLETE\n");
     }
@@ -143,9 +145,9 @@ void loop() {
       //take steps in x direction
       for(i=0; i<command_integer; i++){
         digitalWrite(PUL_PIN4,LOW);
-        delayMicroseconds(delay_us);
+        delayMicroseconds(ramp_delay(i, command_integer));
         digitalWrite(PUL_PIN4,HIGH);
-        delayMicroseconds(delay_us);
+        delayMicroseconds(ramp_delay(i, command_integer));
       }
       Serial.println("COMPLETE\n");
     }
@@ -156,5 +158,19 @@ void loop() {
       Serial.println("COMPLETE\n");
     }
 
+  }
+}
+
+unsigned int ramp_delay(int i, int max){
+  // float ramp_ratio = min(min((i+1)/ramp_steps,(max+1-i)/ramp_steps),1);
+  // return floor(delay_us/ramp_ratio);
+  if(i < ramp_steps){
+    return delay_us*(3-2*i/ramp_steps);
+  }
+  else if(max-i < ramp_steps){
+    return delay_us*(3-2*(max-i)/ramp_steps);
+  }
+  else{
+    return delay_us;
   }
 }
