@@ -130,4 +130,4 @@ if __name__=="__main__":
     #     print(res)
     # pass
 
-    stage.movedx(-5e-2)
+    stage.movedy(-5e-2)

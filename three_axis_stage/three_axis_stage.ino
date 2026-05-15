@@ -49,6 +49,10 @@ unsigned int ramp_steps = 1000;
 const char MOVEX_CMD[]="MOVEX";
 const char MOVEY_CMD[]="MOVEY";
 const char MOVEZ_CMD[]="MOVEZ";
+
+
+
+
 const char SETSP_CMD[]="SETSP";
 
 // the loop function runs over and over again forever
